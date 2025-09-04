@@ -1,0 +1,10 @@
+# 2025-09-03 IaC Infra
+
+- **Set up the networking part of the Infrastructure.** (You are allowed to copy it from your existing code if you feel like you already mastered did this a thousand times.)
+- **Try to think about terraform modules today. Make a VPC module.** (The VPC module contains every networking related resource.)
+- **Automate the import of your SSH keys to AWS, you can start with one SSH key for now but later we will change this.** (You can pre-create an SSH key that you are going to use or you can automate this as well with Terraform, it's up to you.)
+- **Make a bastion host module with terraform. The module creates an EC2 and related resouces and will use a public key you have already uploaded.** (Think about what kind of resources did we need for a bastion host and EC2 instances in general.)
+- **Provide a boolean variable to your root terraform code and this should control if you should have a bastion host or don't. In the future you just have to change this value if you want to create a bastion host or delete it.** 
+- **Make a webapp_1 module and the module receives a number a variable and it creates that many EC2 instances and returns their IP addresses as an output.** (These EC2 instances must allow traffic on port 22 and 80 for SSH and HTTP traffic. Also provide an SSH key for these instances as a variable.)
+- **Configure the previously created webapp_1 module so that a web server will be running on them automatically** (You are allowed to copy it from your existing code if you feel like you already mastered did this a thousand times.)
+- **Make an AWS Loadbalancer on the public subnet that will loadbalance toward your webservers in the private subnet.** (Check the documentation about Loadbalancers terraform values. There are multiple types of loadbalancers, for this reason use a NetworkLoadbalancer.)
